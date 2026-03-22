@@ -1,0 +1,83 @@
+# ──────────────────────────────────────────────────────────────
+#  CricketLive – Deploy to GitHub Pages
+#
+#  How it works:
+#    1. Checks out your code.
+#    2. Replaces the __CRICKET_API_KEY__ placeholder in index.html
+#       with the real secret value stored in GitHub Secrets.
+#    3. Uploads the result as a GitHub Pages artifact.
+#    4. Deploys it — your site goes live automatically.
+#
+#  Required GitHub Secret:
+#    CRICKET_API_KEY  →  your API key from cricketdata.org
+#
+#  To add the secret:
+#    GitHub repo → Settings → Secrets and variables → Actions
+#    → New repository secret → Name: CRICKET_API_KEY
+# ──────────────────────────────────────────────────────────────
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main          # Deploy on every push to main
+  workflow_dispatch:  # Allow manual trigger from the Actions tab
+
+# Grant the workflow permission to deploy to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one deployment at a time
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      # 1. Check out the repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Inject the API key from GitHub Secrets into index.html
+      #    Replaces the literal placeholder __CRICKET_API_KEY__ safely.
+      - name: Inject API key
+        env:
+          CRICKET_API_KEY: ${{ secrets.CRICKET_API_KEY }}
+        run: |
+          sed -i "s|__CRICKET_API_KEY__|${CRICKET_API_KEY}|g" index.html
+          echo "✅ API key injected into index.html"
+
+      # 3. Verify the placeholder was replaced (without leaking the key)
+      - name: Verify injection
+        run: |
+          if grep -q '__CRICKET_API_KEY__' index.html; then
+            echo "❌ ERROR: Placeholder was NOT replaced. Check that CRICKET_API_KEY secret is set."
+            exit 1
+          else
+            echo "✅ Placeholder successfully replaced."
+          fi
+
+      # 4. Configure GitHub Pages
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 5. Upload the site files as a Pages artifact
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'   # Upload everything from the repo root
+
+      # 6. Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

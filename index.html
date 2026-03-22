@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CricketLive – Live Scores</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pitch-dark:   #0d1f0e;
+      --pitch-mid:    #14341a;
+      --pitch-light:  #1e4d26;
+      --accent-green: #2e7d32;
+      --accent-lime:  #76c442;
+      --accent-gold:  #f5c518;
+      --text-primary: #e8f5e9;
+      --text-muted:   #a5d6a7;
+      --card-bg:      #162b1a;
+      --card-border:  #2a4a2d;
+      --live-red:     #f44336;
+      --radius:       12px;
+      --shadow:       0 4px 20px rgba(0,0,0,0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--pitch-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, var(--pitch-mid) 0%, var(--pitch-light) 100%);
+      border-bottom: 2px solid var(--accent-lime);
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--accent-lime);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text span { color: var(--accent-lime); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .refresh-btn {
+      background: var(--accent-green);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .refresh-btn:hover { background: var(--accent-lime); color: var(--pitch-dark); }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn.spinning svg { animation: spin 0.8s linear infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .last-updated {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ── Main Layout ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* ── Demo Banner ── */
+    .demo-notice {
+      background: rgba(245, 197, 24, 0.1);
+      border: 1px solid #f57f17;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.83rem;
+      color: #ffe082;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── Section Header ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .live-badge {
+      background: var(--live-red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.8px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .count-badge {
+      background: var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.6; }
+    }
+
+    /* ── Filter Tabs ── */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { border-color: var(--accent-lime); color: var(--accent-lime); }
+
+    .tab-btn.active {
+      background: var(--accent-lime);
+      border-color: var(--accent-lime);
+      color: var(--pitch-dark);
+    }
+
+    /* ── Match Cards Grid ── */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Match Card ── */
+    .match-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-green);
+    }
+
+    .match-card.live-card {
+      border-color: #2e5a30;
+      background: linear-gradient(160deg, #162b1a, #1a3320);
+    }
+
+    .match-card.live-card:hover { border-color: var(--accent-lime); }
+
+    /* Card top row */
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-type-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-t20   { background: #1565c0; color: #e3f2fd; }
+    .badge-odi   { background: #6a1b9a; color: #f3e5f5; }
+    .badge-test  { background: #bf360c; color: #fbe9e7; }
+    .badge-t10   { background: #00695c; color: #e0f2f1; }
+    .badge-other { background: #37474f; color: #eceff1; }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .status-live     { background: rgba(244,67,54,0.18); color: #ef9a9a; border: 1px solid #c62828; }
+    .status-finished { background: rgba(76,175,80,0.12); color: #a5d6a7; border: 1px solid #2e7d32; }
+    .status-upcoming { background: rgba(255,193,7,0.12); color: #ffe082; border: 1px solid #f57f17; }
+
+    .series-name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Teams & Scores */
+    .teams-block { display: flex; flex-direction: column; gap: 8px; }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .team-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .team-score {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-lime);
+      white-space: nowrap;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 2px 0;
+    }
+
+    .match-status-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    .match-status-text.result {
+      color: var(--accent-gold);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .venue-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: #6a9b6c;
+    }
+
+    /* ── Loading / Error States ── */
+    .state-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      gap: 16px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .state-icon { font-size: 3rem; }
+
+    .state-container p {
+      font-size: 0.95rem;
+      max-width: 340px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--card-border);
+      border-top-color: var(--accent-lime);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--pitch-mid);
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.78rem;
+      color: #4a7a4d;
+    }
+
+    footer a { color: var(--accent-lime); text-decoration: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .logo-text { font-size: 1.1rem; }
+      .last-updated { display: none; }
+      .matches-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .team-name  { font-size: 0.9rem; }
+      .team-score { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🏏</div>
+      <span class="logo-text">Cricket<span>Live</span></span>
+    </a>
+    <div class="header-right">
+      <span class="last-updated" id="last-updated-label">–</span>
+      <button class="refresh-btn" id="refresh-btn" onclick="fetchMatches()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main>
+
+  <!-- Demo notice shown when API key placeholder wasn't replaced at build time -->
+  <div class="demo-notice" id="demo-notice" style="display:none;">
+    ⚠️ Showing <strong>demo data</strong> — API key not injected. Deploy via GitHub Actions to see live scores.
+  </div>
+
+  <!-- Section header -->
+  <div class="section-header">
+    <span class="section-title">Live &amp; Recent Matches</span>
+    <span class="live-badge">LIVE</span>
+    <span class="count-badge" id="match-count">0 matches</span>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-tabs">
+    <button class="tab-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="tab-btn" onclick="setFilter('live',this)">🔴 Live</button>
+    <button class="tab-btn" onclick="setFilter('t20',this)">T20</button>
+    <button class="tab-btn" onclick="setFilter('odi',this)">ODI</button>
+    <button class="tab-btn" onclick="setFilter('test',this)">Test</button>
+    <button class="tab-btn" onclick="setFilter('finished',this)">Finished</button>
+  </div>
+
+  <!-- Matches grid -->
+  <div id="matches-container">
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p>Loading matches…</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  Data powered by <a href="https://cricketdata.org" target="_blank" rel="noopener">CricketData.org</a>
+  &nbsp;·&nbsp; Auto-refreshes every 60 seconds
+</footer>
+
+<!-- ══════════════ SCRIPT ══════════════ -->
+<script>
+  /* ─────────────────────────────────────────────
+   *  API KEY — injected at build time by GitHub Actions.
+   *  The workflow replaces the literal string
+   *  __CRICKET_API_KEY__ with the real secret value.
+   *  If it is still the placeholder string, we fall
+   *  back to demo data (useful for local previewing).
+   * ───────────────────────────────────────────── */
+  const INJECTED_KEY = '__CRICKET_API_KEY__';
+  const IS_DEMO      = (INJECTED_KEY === '__CRICKET_API_KEY__');
+
+  const API_BASE   = 'https://api.cricapi.com/v1';
+  const REFRESH_MS = 60000; // 60 s
+
+  let allMatches    = [];
+  let currentFilter = 'all';
+
+  /* ── Demo data (local development fallback) ── */
+  const DEMO_MATCHES = [
+    {
+      id: 'd1', name: 'India vs Australia, 3rd ODI',
+      matchType: 'odi', status: 'India won by 6 wickets',
+      venue: 'M. A. Chidambaram Stadium, Chennai',
+      teams: ['India', 'Australia'],
+      score: [
+        { r: 247, w: 10, o: 49.2, inning: 'Australia Inning 1' },
+        { r: 250, w: 4,  o: 46.5, inning: 'India Inning 1' }
+      ],
+      matchStarted: true, matchEnded: true
+    },
+    {
+      id: 'd2', name: 'England vs West Indies, 2nd T20I',
+      matchType: 't20', status: 'West Indies opt to bowl',
+      venue: "Lord's Cricket Ground, London",
+      teams: ['England', 'West Indies'],
+      score: [{ r: 172, w: 6, o: 20, inning: 'England Inning 1' }],
+      matchStarted: true, matchEnded: false
+    },
+    {
+      id: 'd3', name: 'Pakistan vs New Zealand, 1st Test',
+      matchType: 'test', status: 'Day 2 - NZ trail by 134 runs',
+      venue: 'National Stadium, Karachi',
+      teams: ['Pakistan', 'New Zealand'],
+      score: [
+        { r: 420, w: 10, o: 132.4, inning: 'Pakistan Inning 1' },
+        { r: 286, w: 7,  o: 85.0,  inning: 'New Zealand Inning 1' }
+      ],
+      matchStarted: true, matchEnded: false
+    },
+    {
+      id: 'd4', name: 'South Africa vs Sri Lanka, 1st T20I',
+      matchType: 't20', status: 'Match starts in 2 hrs',
+      venue: 'Wanderers Stadium, Johannesburg',
+      teams: ['South Africa', 'Sri Lanka'],
+      score: [], matchStarted: false, matchEnded: false
+    },
+    {
+      id: 'd5', name: 'Bangladesh vs Zimbabwe, 2nd ODI',
+      matchType: 'odi', status: 'Bangladesh won by 45 runs',
+      venue: 'Shere Bangla National Stadium, Dhaka',
+      teams: ['Bangladesh', 'Zimbabwe'],
+      score: [
+        { r: 298, w: 7,  o: 50,   inning: 'Bangladesh Inning 1' },
+        { r: 253, w: 10, o: 48.3, inning: 'Zimbabwe Inning 1' }
+      ],
+      matchStarted: true, matchEnded: true
+    },
+    {
+      id: 'd6', name: 'Afghanistan vs Ireland, 1st T20I',
+      matchType: 't20', status: 'Live - Over 14.2',
+      venue: 'Sharjah Cricket Stadium, Sharjah',
+      teams: ['Afghanistan', 'Ireland'],
+      score: [{ r: 118, w: 3, o: 14.2, inning: 'Afghanistan Inning 1' }],
+      matchStarted: true, matchEnded: false
+    }
+  ];
+
+  /* ── Utilities ── */
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function timeNow() {
+    const d = new Date();
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
+
+  /* ── Init ── */
+  function init() {
+    if (IS_DEMO) {
+      document.getElementById('demo-notice').style.display = 'flex';
+      allMatches = DEMO_MATCHES;
+      renderMatches();
+      document.getElementById('last-updated-label').textContent = 'Demo mode';
+    } else {
+      fetchMatches();
+      setInterval(fetchMatches, REFRESH_MS);
+    }
+  }
+
+  /* ── Fetch from API ── */
+  async function fetchMatches() {
+    if (IS_DEMO) return;
+
+    const btn = document.getElementById('refresh-btn');
+    btn.classList.add('spinning');
+    setLoadingState();
+
+    try {
+      const url  = `${API_BASE}/currentMatches?apikey=${encodeURIComponent(INJECTED_KEY)}&offset=0`;
+      const res  = await fetch(url);
+      const data = await res.json();
+
+      if (data.status !== 'success') {
+        throw new Error(data.reason || data.status || 'API error');
+      }
+
+      allMatches = data.data || [];
+      renderMatches();
+      document.getElementById('last-updated-label').textContent = `Updated ${timeNow()}`;
+
+    } catch (err) {
+      console.error(err);
+      showErrorState(err.message);
+    } finally {
+      btn.classList.remove('spinning');
+    }
+  }
+
+  /* ── Filter ── */
+  function setFilter(filter, el) {
+    currentFilter = filter;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderMatches();
+  }
+
+  function applyFilter(matches) {
+    if (currentFilter === 'all')      return matches;
+    if (currentFilter === 'live')     return matches.filter(m => isLive(m));
+    if (currentFilter === 'finished') return matches.filter(m => m.matchEnded);
+    return matches.filter(m => (m.matchType || '').toLowerCase() === currentFilter);
+  }
+
+  function isLive(m) { return m.matchStarted && !m.matchEnded; }
+
+  /* ── Render ── */
+  function renderMatches() {
+    const filtered = applyFilter(allMatches);
+    const container = document.getElementById('matches-container');
+
+    document.getElementById('match-count').textContent =
+      `${filtered.length} match${filtered.length !== 1 ? 'es' : ''}`;
+
+    if (!filtered.length) {
+      container.innerHTML = `
+        <div class="state-container">
+          <div class="state-icon">🏏</div>
+          <p>No matches found for this filter.</p>
+        </div>`;
+      return;
+    }
+
+    const sorted = [...filtered].sort((a, b) => {
+      const rank = m => isLive(m) ? 0 : (m.matchEnded ? 2 : 1);
+      return rank(a) - rank(b);
+    });
+
+    container.innerHTML = `<div class="matches-grid">${sorted.map(buildCard).join('')}</div>`;
+  }
+
+  function buildCard(m) {
+    const live     = isLive(m);
+    const finished = m.matchEnded;
+
+    const type      = (m.matchType || 'other').toLowerCase();
+    const typeClass = { t20: 'badge-t20', odi: 'badge-odi', test: 'badge-test', t10: 'badge-t10' }[type] || 'badge-other';
+    const typeLabel = type.toUpperCase();
+
+    let statusClass = 'status-upcoming', statusLabel = 'Upcoming';
+    if (live)     { statusClass = 'status-live';     statusLabel = '🔴 LIVE'; }
+    if (finished) { statusClass = 'status-finished'; statusLabel = 'Finished'; }
+
+    const teams  = m.teams  || ['Team A', 'Team B'];
+    const scores = m.score  || [];
+
+    const teamRows = teams.map((team, i) => {
+      const inningScores = scores.filter(s =>
+        (s.inning || '').toLowerCase().includes(team.toLowerCase())
+      );
+      const sc = inningScores.length ? inningScores : (scores[i] ? [scores[i]] : []);
+      const scoreStr = sc.map(s => {
+        let str = (s.r !== undefined) ? `${s.r}` : '';
+        if (s.w !== undefined) str += `/${s.w}`;
+        if (s.o !== undefined) str += ` (${s.o})`;
+        return str;
+      }).join(' | ');
+
+      return `
+        <div class="team-row">
+          <span class="team-name">${escHtml(team)}</span>
+          <span class="team-score">${scoreStr || '–'}</span>
+        </div>`;
+    }).join('');
+
+    const statusText      = m.status || '';
+    const statusTextClass = finished ? 'match-status-text result' : 'match-status-text';
+    const venueHtml       = m.venue  ? `<div class="venue-row">📍 <span>${escHtml(m.venue)}</span></div>` : '';
+    const nameParts       = (m.name || '').split(',');
+    const seriesLabel     = nameParts.length > 1 ? nameParts.slice(1).join(',').trim() : '';
+
+    return `
+      <div class="match-card ${live ? 'live-card' : ''}">
+        <div class="card-meta">
+          <span class="match-type-badge ${typeClass}">${typeLabel}</span>
+          <span class="status-pill ${statusClass}">${statusLabel}</span>
+        </div>
+        ${seriesLabel ? `<div class="series-name">🏆 ${escHtml(seriesLabel)}</div>` : ''}
+        <div class="teams-block">${teamRows}</div>
+        <div class="divider"></div>
+        ${statusText ? `<div class="${statusTextClass}">${escHtml(statusText)}</div>` : ''}
+        ${venueHtml}
+      </div>`;
+  }
+
+  /* ── States ── */
+  function setLoadingState() {
+    document.getElementById('matches-container').innerHTML = `
+      <div class="state-container">
+        <div class="spinner"></div>
+        <p>Fetching latest match data…</p>
+      </div>`;
+  }
+
+  function showErrorState(msg) {
+    document.getElementById('matches-container').innerHTML = `
+      <div class="state-container">
+        <div class="state-icon">⚠️</div>
+        <p><strong>Could not load matches.</strong><br/>${escHtml(msg)}</p>
+      </div>`;
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
