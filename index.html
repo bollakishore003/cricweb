@@ -359,6 +359,186 @@
       animation: spin 0.7s linear infinite;
     }
 
+    /* ── View Navigation (Live Scores / Player Stats) ── */
+    .view-nav {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--card-border);
+    }
+    .view-tab {
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .view-tab:hover  { color: var(--accent-lime); }
+    .view-tab.active { color: var(--accent-lime); border-bottom-color: var(--accent-lime); }
+
+    /* ── Players View ── */
+    .players-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .players-search input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+    .players-search input::placeholder { color: var(--text-muted); }
+    .players-search svg { flex-shrink: 0; color: var(--text-muted); }
+
+    .country-section { margin-bottom: 10px; }
+
+    .country-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .country-header:hover { border-color: var(--accent-green); background: #1a3320; }
+    .country-section.open .country-header {
+      border-radius: var(--radius) var(--radius) 0 0;
+      border-bottom-color: transparent;
+      background: var(--pitch-light);
+      border-color: var(--accent-green);
+    }
+    .country-header-left { display: flex; align-items: center; gap: 10px; }
+    .country-flag        { font-size: 1.4rem; }
+    .country-name        { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .country-count       { font-size: 0.75rem; color: var(--text-muted); background: var(--card-border); padding: 2px 8px; border-radius: 20px; }
+    .country-chevron     { color: var(--text-muted); font-size: 1rem; transition: transform 0.25s; }
+    .country-section.open .country-chevron { transform: rotate(180deg); }
+
+    .country-players {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent-green);
+      border-top: none;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .country-section.open .country-players { display: grid; }
+
+    .player-card {
+      background: var(--pitch-dark);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 14px 12px;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .player-card:hover { transform: translateY(-2px); border-color: var(--accent-lime); }
+    .player-card-name  { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .player-card-role  { font-size: 0.73rem; color: var(--accent-lime); font-weight: 600; }
+    .player-card-style { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ── Player Stats Popup ── */
+    .pstats-format-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--card-border);
+      background: var(--pitch-dark);
+    }
+    .pstats-tab {
+      padding: 10px 18px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .pstats-tab:hover  { color: var(--accent-lime); }
+    .pstats-tab.active { color: var(--accent-lime); border-bottom-color: var(--accent-lime); }
+
+    .pstats-body { padding: 20px; }
+
+    .pstats-profile {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+      flex-wrap: wrap;
+    }
+    .pstats-avatar {
+      width: 56px; height: 56px;
+      background: var(--pitch-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .pstats-info-name    { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .pstats-info-country { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; }
+    .pstats-info-tags    { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pstats-tag {
+      font-size: 0.7rem; font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--card-border);
+      color: var(--text-muted);
+    }
+    .pstats-tag.role-bat  { background: rgba(21,101,192,0.3); color: #90caf9; }
+    .pstats-tag.role-bowl { background: rgba(191,54,12,0.3);  color: #ffab91; }
+    .pstats-tag.role-all  { background: rgba(46,125,50,0.3);  color: #a5d6a7; }
+    .pstats-tag.role-wk   { background: rgba(106,27,154,0.3); color: #ce93d8; }
+
+    .pstats-section-title { font-size: 0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--accent-lime); margin:0 0 10px; }
+
+    .pstats-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pstats-stat-box {
+      background: var(--pitch-dark);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .pstats-stat-val   { font-size: 1.1rem; font-weight: 700; color: var(--accent-lime); }
+    .pstats-stat-label { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    @media (max-width:600px) {
+      .country-players { grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); }
+      .pstats-summary-grid { grid-template-columns: repeat(3,1fr); }
+    }
+
     /* ── Match Detail Modal ── */
     .modal-overlay {
       position: fixed;
@@ -597,35 +777,62 @@
 <!-- ══════════════ MAIN ══════════════ -->
 <main>
 
-  <!-- Demo notice shown when API key placeholder wasn't replaced at build time -->
-  <div class="demo-notice" id="demo-notice" style="display:none;">
-    ⚠️ Showing <strong>demo data</strong> — API key not injected. Deploy via GitHub Actions to see live scores.
+  <!-- Top view navigation -->
+  <div class="view-nav">
+    <button class="view-tab active" id="nav-matches" onclick="showView('matches')">🏏 Live Scores</button>
+    <button class="view-tab"        id="nav-players" onclick="showView('players')">👤 Player Stats</button>
   </div>
 
-  <!-- Section header -->
-  <div class="section-header">
-    <span class="section-title">Live &amp; Recent Matches</span>
-    <span class="live-badge">LIVE</span>
-    <span class="count-badge" id="match-count">0 matches</span>
-  </div>
+  <!-- ── MATCHES VIEW ── -->
+  <div id="matches-view">
 
-  <!-- Filter tabs -->
-  <div class="filter-tabs" id="type-filter-tabs">
-    <button class="tab-btn active" onclick="setFilter('all',this)">All</button>
-    <button class="tab-btn" onclick="setFilter('live',this)">🔴 Live</button>
-    <button class="tab-btn" onclick="setFilter('t20',this)">T20</button>
-    <button class="tab-btn" onclick="setFilter('odi',this)">ODI</button>
-    <button class="tab-btn" onclick="setFilter('test',this)">Test</button>
-    <button class="tab-btn" onclick="setFilter('finished',this)">Finished</button>
-  </div>
-
-  <!-- Matches grid -->
-  <div id="matches-container">
-    <div class="state-container">
-      <div class="spinner"></div>
-      <p>Loading matches…</p>
+    <!-- Demo notice -->
+    <div class="demo-notice" id="demo-notice" style="display:none;">
+      ⚠️ Showing <strong>demo data</strong> — API key not injected. Deploy via GitHub Actions to see live scores.
     </div>
-  </div>
+
+    <!-- Section header -->
+    <div class="section-header">
+      <span class="section-title">Live &amp; Recent Matches</span>
+      <span class="live-badge">LIVE</span>
+      <span class="count-badge" id="match-count">0 matches</span>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" id="type-filter-tabs">
+      <button class="tab-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="tab-btn" onclick="setFilter('live',this)">🔴 Live</button>
+      <button class="tab-btn" onclick="setFilter('t20',this)">T20</button>
+      <button class="tab-btn" onclick="setFilter('odi',this)">ODI</button>
+      <button class="tab-btn" onclick="setFilter('test',this)">Test</button>
+      <button class="tab-btn" onclick="setFilter('finished',this)">Finished</button>
+    </div>
+
+    <!-- Matches grid -->
+    <div id="matches-container">
+      <div class="state-container">
+        <div class="spinner"></div>
+        <p>Loading matches…</p>
+      </div>
+    </div>
+
+  </div><!-- /#matches-view -->
+
+  <!-- ── PLAYERS VIEW ── -->
+  <div id="players-view" style="display:none;">
+
+    <!-- Search box -->
+    <div class="players-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="player-search" type="text" placeholder="Search player name…" oninput="filterPlayers(this.value)" />
+    </div>
+
+    <!-- Country accordion list (populated by JS) -->
+    <div id="players-accordion"></div>
+
+  </div><!-- /#players-view -->
 
 </main>
 
@@ -1464,6 +1671,396 @@
     document.getElementById('modal-body').innerHTML =
       `<div class="modal-error"><div class="state-icon">⚠️</div><p><strong>Could not load scorecard.</strong><br/>${escHtml(msg)}</p></div>`;
   }
+
+  /* ══════════════════════════════════════════
+   *  VIEW SWITCHING
+   * ══════════════════════════════════════════ */
+  let currentView = 'matches';
+
+  function showView(view) {
+    currentView = view;
+    document.getElementById('matches-view').style.display = view === 'matches' ? '' : 'none';
+    document.getElementById('players-view').style.display = view === 'players' ? '' : 'none';
+    document.getElementById('nav-matches').classList.toggle('active', view === 'matches');
+    document.getElementById('nav-players').classList.toggle('active', view === 'players');
+    if (view === 'players') buildPlayersView('');
+  }
+
+  /* ══════════════════════════════════════════
+   *  PLAYERS VIEW
+   * ══════════════════════════════════════════ */
+  let openCountry = null; // which country accordion is expanded
+
+  function buildPlayersView(searchTerm) {
+    const q   = searchTerm.trim().toLowerCase();
+    const acc = document.getElementById('players-accordion');
+    const countries = Object.keys(PLAYERS_DB).sort();
+    let html = '';
+
+    countries.forEach(country => {
+      const players = q
+        ? PLAYERS_DB[country].filter(p => p.name.toLowerCase().includes(q) || p.role.toLowerCase().includes(q))
+        : PLAYERS_DB[country];
+      if (!players.length) return;
+
+      const flag    = players[0].flag;
+      const isOpen  = openCountry === country || q;
+      html += `
+        <div class="country-section${isOpen ? ' open' : ''}" id="cs-${country.replace(/\s/g,'_')}">
+          <div class="country-header" onclick="toggleCountry('${country.replace(/'/g,"\\'")}')">
+            <div class="country-header-left">
+              <span class="country-flag">${flag}</span>
+              <span class="country-name">${escHtml(country)}</span>
+              <span class="country-count">${players.length} player${players.length !== 1 ? 's' : ''}</span>
+            </div>
+            <span class="country-chevron">▼</span>
+          </div>
+          <div class="country-players">
+            ${players.map(p => buildPlayerCard(p)).join('')}
+          </div>
+        </div>`;
+    });
+
+    acc.innerHTML = html || '<div class="state-container"><div class="state-icon">🔍</div><p>No players found.</p></div>';
+  }
+
+  function buildPlayerCard(p) {
+    const roleClass = { 'Batsman':'role-bat','Bowler':'role-bowl','All-rounder':'role-all','Wicket-keeper':'role-wk' }[p.role] || '';
+    return `
+      <div class="player-card" onclick="openPlayerPopup('${p.id}')">
+        <div class="player-card-name">${escHtml(p.name)}</div>
+        <div class="player-card-role">${escHtml(p.role)}</div>
+        <div class="player-card-style">${escHtml(p.bat)}${p.bowl && p.bowl !== '–' ? ' · ' + escHtml(p.bowl) : ''}</div>
+      </div>`;
+  }
+
+  function toggleCountry(country) {
+    openCountry = (openCountry === country) ? null : country;
+    buildPlayersView(document.getElementById('player-search').value);
+  }
+
+  function filterPlayers(val) {
+    buildPlayersView(val);
+  }
+
+  /* ══════════════════════════════════════════
+   *  PLAYER STATS POPUP  (reuses match-modal)
+   * ══════════════════════════════════════════ */
+  let currentPlayerData  = null;
+  let currentPlayerFormat = 'tests'; // 'tests' | 'odis' | 't20is'
+
+  function openPlayerPopup(playerId) {
+    // Find player across all countries
+    let player = null;
+    for (const country of Object.keys(PLAYERS_DB)) {
+      player = PLAYERS_DB[country].find(p => p.id === playerId);
+      if (player) break;
+    }
+    if (!player) return;
+
+    currentPlayerData   = player;
+    currentPlayerFormat = 'tests';
+
+    // Open the shared modal
+    const modal = document.getElementById('match-modal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+
+    document.getElementById('modal-title').textContent    = player.name;
+    document.getElementById('modal-subtitle').textContent = player.country + ' · ' + player.role;
+    document.getElementById('modal-meta').innerHTML = '';
+
+    // Build format tabs (Tests / ODIs / T20Is) in innings-tabs slot
+    const tabs = document.getElementById('innings-tabs');
+    tabs.style.display = 'flex';
+    tabs.innerHTML = `
+      <button class="innings-tab active" onclick="switchPlayerFormat('tests')">Tests</button>
+      <button class="innings-tab"        onclick="switchPlayerFormat('odis')">ODIs</button>
+      <button class="innings-tab"        onclick="switchPlayerFormat('t20is')">T20Is</button>`;
+
+    renderPlayerStats();
+  }
+
+  function switchPlayerFormat(fmt) {
+    currentPlayerFormat = fmt;
+    document.querySelectorAll('#innings-tabs .innings-tab').forEach((t, i) => {
+      t.classList.toggle('active', ['tests','odis','t20is'][i] === fmt);
+    });
+    renderPlayerStats();
+  }
+
+  function renderPlayerStats() {
+    const p   = currentPlayerData;
+    const fmt = currentPlayerFormat;
+    const bat = (p.batting  || {})[fmt] || {};
+    const bowl= (p.bowling  || {})[fmt] || {};
+    const body = document.getElementById('modal-body');
+
+    const roleClass = { 'Batsman':'role-bat','Bowler':'role-bowl','All-rounder':'role-all','Wicket-keeper':'role-wk' }[p.role] || '';
+    const roleEmoji = { 'Batsman':'🏏','Bowler':'🎯','All-rounder':'⭐','Wicket-keeper':'🧤' }[p.role] || '🏏';
+
+    // Profile header
+    const profileHtml = `
+      <div class="pstats-profile">
+        <div class="pstats-avatar">${roleEmoji}</div>
+        <div>
+          <div class="pstats-info-name">${escHtml(p.name)}</div>
+          <div class="pstats-info-country">${escHtml(p.flag)} ${escHtml(p.country)}</div>
+          <div class="pstats-info-tags">
+            <span class="pstats-tag ${roleClass}">${escHtml(p.role)}</span>
+            ${p.bat  ? `<span class="pstats-tag">🏏 ${escHtml(p.bat)}</span>`  : ''}
+            ${p.bowl && p.bowl !== '–' ? `<span class="pstats-tag">🎳 ${escHtml(p.bowl)}</span>` : ''}
+          </div>
+        </div>
+      </div>`;
+
+    // Batting stats
+    let battingHtml = '';
+    const hasRuns = bat.r !== undefined && bat.r > 0;
+    if (hasRuns || bat.m) {
+      const stats = [
+        { val: bat.m  ?? '–', label: 'Matches'  },
+        { val: bat.i  ?? '–', label: 'Innings'  },
+        { val: bat.r  ?? '–', label: 'Runs'     },
+        { val: bat.hs ?? '–', label: 'High Score'},
+        { val: bat.avg != null ? bat.avg.toFixed(1) : '–', label: 'Average' },
+        { val: bat.sr  != null ? bat.sr.toFixed(1)  : '–', label: 'Strike Rate'},
+        { val: bat.h  ?? '–', label: '100s'     },
+        { val: bat.f  ?? '–', label: '50s'      },
+      ];
+      battingHtml = `
+        <div class="pstats-section-title">🏏 Batting</div>
+        <div class="pstats-summary-grid">
+          ${stats.map(s => `<div class="pstats-stat-box"><div class="pstats-stat-val">${escHtml(String(s.val))}</div><div class="pstats-stat-label">${s.label}</div></div>`).join('')}
+        </div>`;
+    }
+
+    // Bowling stats
+    let bowlingHtml = '';
+    const hasWkts = bowl.w !== undefined && bowl.w > 0;
+    if (hasWkts || (bowl.m && p.role !== 'Batsman' && p.role !== 'Wicket-keeper')) {
+      const bstats = [
+        { val: bowl.m    ?? bat.m ?? '–', label: 'Matches'  },
+        { val: bowl.w    ?? '–',          label: 'Wickets'  },
+        { val: bowl.avg  != null ? bowl.avg.toFixed(1)  : '–', label: 'Average'  },
+        { val: bowl.econ != null ? bowl.econ.toFixed(1) : '–', label: 'Economy'  },
+        { val: bowl.best ?? '–',          label: 'Best'     },
+        { val: bowl.fw   ?? '–',          label: '5-Wicket' },
+      ];
+      bowlingHtml = `
+        <div class="pstats-section-title" style="margin-top:18px">🎯 Bowling</div>
+        <div class="pstats-summary-grid">
+          ${bstats.map(s => `<div class="pstats-stat-box"><div class="pstats-stat-val">${escHtml(String(s.val))}</div><div class="pstats-stat-label">${s.label}</div></div>`).join('')}
+        </div>`;
+    }
+
+    if (!battingHtml && !bowlingHtml) {
+      battingHtml = `<div style="color:var(--text-muted);text-align:center;padding:24px 0;font-size:0.88rem;">No ${fmt.toUpperCase()} stats available.</div>`;
+    }
+
+    body.innerHTML = `<div class="pstats-body">${profileHtml}${battingHtml}${bowlingHtml}</div>`;
+  }
+
+  /* ══════════════════════════════════════════
+   *  PLAYER DATABASE
+   *  Stats approximate as of early 2026.
+   *  bat/bowl keys: career batting & bowling stats
+   *  per format: m=matches, i=innings, r=runs, hs=high score,
+   *              avg=batting avg, sr=strike rate, h=100s, f=50s
+   *              w=wickets, econ=economy, best=best bowling, fw=5-wicket hauls
+   * ══════════════════════════════════════════ */
+  const PLAYERS_DB = {
+    'Afghanistan': [
+      { id:'afg1', name:'Rashid Khan',       country:'Afghanistan', flag:'🇦🇫', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm leg-break',
+        batting:{ tests:{m:8, i:11,r:214, hs:'51',  avg:23.8,sr:97.3, h:0,f:1}, odis:{m:193,i:134,r:1867,hs:'60',  avg:18.1,sr:91.5, h:0,f:3}, t20is:{m:98, i:55, r:476, hs:'35', avg:15.4,sr:112.3,h:0,f:0} },
+        bowling:{ tests:{m:8, w:39, avg:20.3,econ:2.7,best:'7/49',fw:3}, odis:{m:193,w:296,avg:19.8,econ:3.9,best:'7/18',fw:7}, t20is:{m:98, w:133,avg:16.6,econ:6.2,best:'4/9', fw:0} } },
+      { id:'afg2', name:'Mohammad Nabi',      country:'Afghanistan', flag:'🇦🇫', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:3, i:5, r:187, hs:'56',  avg:37.4,sr:58.3, h:0,f:2}, odis:{m:160,i:131,r:2682,hs:'116*',avg:25.8,sr:82.1, h:1,f:12},t20is:{m:122,i:87, r:1604,hs:'74', avg:24.3,sr:123.6,h:0,f:6} },
+        bowling:{ tests:{m:3, w:6,  avg:48.2,econ:3.4,best:'3/44',fw:0}, odis:{m:160,w:157,avg:31.6,econ:4.5,best:'4/30',fw:0}, t20is:{m:122,w:133,avg:22.4,econ:6.8,best:'4/10',fw:0} } },
+      { id:'afg3', name:'Rahmanullah Gurbaz', country:'Afghanistan', flag:'🇦🇫', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:2, i:4, r:83,  hs:'47',  avg:20.8,sr:46.1, h:0,f:0}, odis:{m:52, i:51, r:1644,hs:'151*',avg:33.5,sr:92.4, h:3,f:8}, t20is:{m:58, i:57, r:1712,hs:'84*',avg:31.7,sr:148.8,h:0,f:12}},
+        bowling:{ tests:{m:2, w:0, avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:52, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:58, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'afg4', name:'Mujeeb ur Rahman',   country:'Afghanistan', flag:'🇦🇫', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:1, i:2, r:2,   hs:'2',   avg:1.0, sr:20.0, h:0,f:0}, odis:{m:70, i:28, r:136, hs:'16',  avg:7.6, sr:76.4, h:0,f:0}, t20is:{m:62, i:14, r:49,  hs:'9',  avg:5.4, sr:92.5, h:0,f:0} },
+        bowling:{ tests:{m:1, w:2, avg:28.5,econ:2.8,best:'2/28',fw:0}, odis:{m:70, w:97, avg:23.5,econ:4.2,best:'5/14',fw:1}, t20is:{m:62, w:79, avg:20.3,econ:6.6,best:'4/15',fw:0} } }
+    ],
+    'Australia': [
+      { id:'aus1', name:'Pat Cummins',        country:'Australia',   flag:'🇦🇺', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:62, i:82, r:1241,hs:'66',  avg:16.8,sr:64.2, h:0,f:5}, odis:{m:79, i:42, r:538, hs:'44',  avg:17.4,sr:97.3, h:0,f:0}, t20is:{m:47, i:20, r:159, hs:'25',  avg:10.6,sr:105.3,h:0,f:0} },
+        bowling:{ tests:{m:62, w:272,avg:21.0,econ:2.9,best:'7/23',fw:8}, odis:{m:79, w:137,avg:27.9,econ:5.3,best:'5/70',fw:1}, t20is:{m:47, w:54, avg:24.7,econ:8.0,best:'4/17',fw:0} } },
+      { id:'aus2', name:'Steve Smith',        country:'Australia',   flag:'🇦🇺', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm leg-break',
+        batting:{ tests:{m:105,i:189,r:9428,hs:'239', avg:55.0,sr:55.3, h:32,f:39},odis:{m:138,i:131,r:4610,hs:'164', avg:43.5,sr:86.6, h:11,f:27},t20is:{m:56, i:50, r:1028,hs:'90',  avg:27.8,sr:122.6,h:0,f:5} },
+        bowling:{ tests:{m:105,w:17, avg:65.0,econ:2.9,best:'3/18',fw:0}, odis:{m:138,w:31, avg:57.2,econ:5.2,best:'3/21',fw:0}, t20is:{m:56, w:6,  avg:46.8,econ:7.3,best:'1/4', fw:0} } },
+      { id:'aus3', name:'David Warner',       country:'Australia',   flag:'🇦🇺', role:'Batsman',         bat:'Left-hand bat',   bowl:'Right-arm medium',
+        batting:{ tests:{m:112,i:206,r:8786,hs:'335*',avg:44.6,sr:71.5, h:26,f:37},odis:{m:161,i:155,r:6932,hs:'179', avg:45.3,sr:96.1, h:22,f:33},t20is:{m:110,i:107,r:3277,hs:'100*',avg:33.1,sr:142.0,h:1,f:28}},
+        bowling:{ tests:{m:112,w:1,  avg:79.0,econ:3.0,best:'1/4', fw:0}, odis:{m:161,w:1,  avg:152.0,econ:6.1,best:'1/24',fw:0},t20is:{m:110,w:1,  avg:53.0,econ:8.8,best:'1/4', fw:0} } },
+      { id:'aus4', name:'Marnus Labuschagne', country:'Australia',   flag:'🇦🇺', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm leg-break',
+        batting:{ tests:{m:55, i:98, r:4368,hs:'215', avg:49.1,sr:56.3, h:12,f:22},odis:{m:63, i:61, r:2337,hs:'154', avg:44.1,sr:83.0, h:5,f:15}, t20is:{m:23, i:22, r:436, hs:'81*', avg:27.3,sr:117.9,h:0,f:3} },
+        bowling:{ tests:{m:55, w:10, avg:57.1,econ:3.1,best:'3/45',fw:0}, odis:{m:63, w:7,  avg:56.0,econ:5.3,best:'2/42',fw:0}, t20is:{m:23, w:4,  avg:45.8,econ:7.3,best:'1/12',fw:0} } },
+      { id:'aus5', name:'Glenn Maxwell',      country:'Australia',   flag:'🇦🇺', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:7,  i:10, r:339, hs:'104', avg:33.9,sr:81.7, h:1,f:1}, odis:{m:140,i:121,r:4065,hs:'201*',avg:36.7,sr:124.2,h:7,f:21}, t20is:{m:114,i:92, r:3181,hs:'145*',avg:35.3,sr:160.7,h:3,f:18}},
+        bowling:{ tests:{m:7,  w:7,  avg:51.0,econ:4.1,best:'3/51',fw:0}, odis:{m:140,w:77, avg:36.4,econ:5.5,best:'5/29',fw:1}, t20is:{m:114,w:54, avg:37.8,econ:7.8,best:'3/15',fw:0} } },
+      { id:'aus6', name:'Mitchell Starc',     country:'Australia',   flag:'🇦🇺', role:'Bowler',          bat:'Left-hand bat',   bowl:'Left-arm fast',
+        batting:{ tests:{m:83, i:110,r:1484,hs:'99',  avg:16.4,sr:75.6, h:0,f:4}, odis:{m:107,i:54, r:443, hs:'52',  avg:11.0,sr:89.3, h:0,f:1}, t20is:{m:56, i:18, r:160, hs:'31',  avg:14.5,sr:128.0,h:0,f:0} },
+        bowling:{ tests:{m:83, w:361,avg:22.8,econ:3.0,best:'6/28',fw:14},odis:{m:107,w:225,avg:25.1,econ:5.2,best:'6/43',fw:4}, t20is:{m:56, w:75, avg:22.4,econ:8.4,best:'3/16',fw:0} } },
+      { id:'aus7', name:'Josh Hazlewood',     country:'Australia',   flag:'🇦🇺', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:60, i:77, r:423, hs:'30',  avg:7.2, sr:38.0, h:0,f:0}, odis:{m:60, i:20, r:88,  hs:'17',  avg:5.5, sr:52.7, h:0,f:0}, t20is:{m:40, i:5,  r:11,  hs:'4',   avg:3.7, sr:78.6, h:0,f:0} },
+        bowling:{ tests:{m:60, w:246,avg:25.0,econ:2.8,best:'8/31',fw:8}, odis:{m:60, w:113,avg:23.6,econ:4.5,best:'6/52',fw:3}, t20is:{m:40, w:61, avg:18.7,econ:7.0,best:'4/3', fw:0} } }
+    ],
+    'Bangladesh': [
+      { id:'ban1', name:'Shakib Al Hasan',    country:'Bangladesh',  flag:'🇧🇩', role:'All-rounder',     bat:'Left-hand bat',   bowl:'Left-arm orthodox',
+        batting:{ tests:{m:68, i:118,r:4604,hs:'217', avg:38.4,sr:53.0, h:10,f:24},odis:{m:249,i:237,r:7565,hs:'134', avg:37.5,sr:82.5, h:9,f:54}, t20is:{m:127,i:112,r:2451,hs:'84',  avg:24.0,sr:126.2,h:0,f:13}},
+        bowling:{ tests:{m:68, w:246,avg:31.0,econ:2.8,best:'7/36',fw:17},odis:{m:249,w:316,avg:28.8,econ:4.5,best:'5/29',fw:4}, t20is:{m:127,w:140,avg:24.5,econ:6.9,best:'4/9', fw:0} } },
+      { id:'ban2', name:'Mushfiqur Rahim',    country:'Bangladesh',  flag:'🇧🇩', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:92, i:158,r:5573,hs:'219*',avg:37.5,sr:48.0, h:9,f:31}, odis:{m:262,i:244,r:7539,hs:'144', avg:36.8,sr:79.4, h:9,f:50}, t20is:{m:102,i:93, r:1832,hs:'72',  avg:24.8,sr:118.5,h:0,f:10}},
+        bowling:{ tests:{m:92, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:262,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:102,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'ban3', name:'Taskin Ahmed',       country:'Bangladesh',  flag:'🇧🇩', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:23, i:32, r:218, hs:'42',  avg:9.5, sr:50.6, h:0,f:0}, odis:{m:76, i:35, r:209, hs:'30',  avg:9.5, sr:87.8, h:0,f:0}, t20is:{m:73, i:16, r:68,  hs:'19',  avg:7.6, sr:109.7,h:0,f:0} },
+        bowling:{ tests:{m:23, w:78, avg:30.5,econ:3.0,best:'5/57',fw:2}, odis:{m:76, w:121,avg:28.0,econ:5.4,best:'5/28',fw:2}, t20is:{m:73, w:86, avg:24.9,econ:8.2,best:'4/20',fw:0} } },
+      { id:'ban4', name:'Mehidy Hasan Miraz', country:'Bangladesh',  flag:'🇧🇩', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:48, i:76, r:1679,hs:'103*',avg:25.4,sr:48.3, h:2,f:8}, odis:{m:72, i:57, r:771, hs:'50*', avg:18.8,sr:73.3, h:0,f:3}, t20is:{m:65, i:38, r:390, hs:'42',  avg:15.0,sr:110.0,h:0,f:0} },
+        bowling:{ tests:{m:48, w:183,avg:30.8,econ:3.0,best:'7/58',fw:9}, odis:{m:72, w:81, avg:34.0,econ:4.9,best:'5/28',fw:2}, t20is:{m:65, w:52, avg:36.9,econ:6.8,best:'3/17',fw:0} } }
+    ],
+    'England': [
+      { id:'eng1', name:'Joe Root',           country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:145,i:266,r:13010,hs:'254', avg:50.2,sr:57.0, h:35,f:64},odis:{m:165,i:162,r:6207,hs:'133*',avg:49.3,sr:88.3, h:16,f:39},t20is:{m:32, i:28, r:893, hs:'90*', avg:40.6,sr:131.5,h:0,f:7} },
+        bowling:{ tests:{m:145,w:62, avg:55.0,econ:3.1,best:'5/8', fw:1}, odis:{m:165,w:27, avg:60.2,econ:5.1,best:'3/30',fw:0}, t20is:{m:32, w:6,  avg:46.3,econ:7.1,best:'2/9', fw:0} } },
+      { id:'eng2', name:'Ben Stokes',         country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'All-rounder',     bat:'Left-hand bat',   bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:105,i:185,r:6413,hs:'258', avg:37.0,sr:60.3, h:13,f:29},odis:{m:105,i:95, r:2924,hs:'182*',avg:40.6,sr:95.6, h:3,f:21}, t20is:{m:46, i:40, r:918, hs:'67',  avg:28.7,sr:138.7,h:0,f:3} },
+        bowling:{ tests:{m:105,w:200,avg:31.5,econ:3.0,best:'6/22',fw:4}, odis:{m:105,w:87, avg:40.2,econ:5.5,best:'5/61',fw:1}, t20is:{m:46, w:27, avg:37.6,econ:8.1,best:'3/26',fw:0} } },
+      { id:'eng3', name:'Jos Buttler',        country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:57, i:86, r:2364,hs:'152', avg:32.1,sr:62.5, h:4,f:12}, odis:{m:172,i:155,r:5210,hs:'162*',avg:40.7,sr:121.0,h:10,f:25},t20is:{m:111,i:104,r:3009,hs:'101*',avg:35.4,sr:144.2,h:2,f:23}},
+        bowling:{ tests:{m:57, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:172,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:111,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'eng4', name:'Harry Brook',        country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:27, i:45, r:2489,hs:'317', avg:59.3,sr:76.5, h:7,f:8},  odis:{m:32, i:30, r:882, hs:'88',  avg:34.0,sr:100.2,h:0,f:8}, t20is:{m:30, i:28, r:748, hs:'81',  avg:32.5,sr:153.8,h:0,f:5} },
+        bowling:{ tests:{m:27, w:4,  avg:68.0,econ:3.5,best:'2/35',fw:0}, odis:{m:32, w:2,  avg:62.5,econ:5.7,best:'1/5', fw:0}, t20is:{m:30, w:1,  avg:94.0,econ:7.0,best:'1/10',fw:0} } },
+      { id:'eng5', name:'Jofra Archer',       country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:13, i:19, r:173, hs:'30',  avg:10.8,sr:64.1, h:0,f:0}, odis:{m:44, i:23, r:130, hs:'21*', avg:9.3, sr:95.6, h:0,f:0}, t20is:{m:36, i:12, r:94,  hs:'20',  avg:11.8,sr:138.2,h:0,f:0} },
+        bowling:{ tests:{m:13, w:42, avg:31.8,econ:3.0,best:'6/45',fw:2}, odis:{m:44, w:71, avg:24.5,econ:4.9,best:'6/40',fw:1}, t20is:{m:36, w:46, avg:22.2,econ:7.2,best:'3/15',fw:0} } },
+      { id:'eng6', name:'Jonny Bairstow',     country:'England',     flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:99, i:173,r:6227,hs:'167*',avg:37.7,sr:63.6, h:15,f:31},odis:{m:115,i:112,r:3922,hs:'141', avg:41.3,sr:101.2,h:11,f:22},t20is:{m:85, i:74, r:1788,hs:'90*', avg:29.8,sr:135.2,h:0,f:12}},
+        bowling:{ tests:{m:99, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:115,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:85, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } }
+    ],
+    'India': [
+      { id:'ind1', name:'Virat Kohli',        country:'India',       flag:'🇮🇳', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:123,i:219,r:9230,hs:'254*',avg:46.9,sr:57.3, h:30,f:31},odis:{m:295,i:281,r:13906,hs:'183',avg:58.6,sr:93.3,h:50,f:72}, t20is:{m:125,i:113,r:4188,hs:'122*',avg:52.7,sr:139.0,h:1,f:37}},
+        bowling:{ tests:{m:123,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:295,w:4,  avg:166.0,econ:6.3,best:'1/15',fw:0},t20is:{m:125,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'ind2', name:'Rohit Sharma',       country:'India',       flag:'🇮🇳', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:67, i:117,r:3577,hs:'212', avg:40.7,sr:58.6, h:12,f:16},odis:{m:261,i:248,r:10709,hs:'264',avg:49.6,sr:89.5,h:31,f:48}, t20is:{m:159,i:151,r:4231,hs:'118', avg:32.1,sr:139.0,h:5,f:31}},
+        bowling:{ tests:{m:67, w:1,  avg:67.0,econ:3.9,best:'1/32',fw:0}, odis:{m:261,w:8,  avg:71.5,econ:5.4,best:'2/27',fw:0}, t20is:{m:159,w:1,  avg:62.0,econ:8.3,best:'1/6', fw:0} } },
+      { id:'ind3', name:'Shubman Gill',       country:'India',       flag:'🇮🇳', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:32, i:56, r:1908,hs:'128', avg:38.2,sr:52.0, h:4,f:12}, odis:{m:58, i:57, r:2606,hs:'208', avg:53.2,sr:102.2,h:7,f:12}, t20is:{m:60, i:58, r:1730,hs:'126*',avg:32.3,sr:147.1,h:1,f:11}},
+        bowling:{ tests:{m:32, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:58, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:60, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'ind4', name:'Jasprit Bumrah',     country:'India',       flag:'🇮🇳', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:40, i:46, r:350, hs:'55',  avg:10.0,sr:64.5, h:0,f:1}, odis:{m:83, i:33, r:154, hs:'20*', avg:8.6, sr:94.5, h:0,f:0}, t20is:{m:74, i:13, r:56,  hs:'10*', avg:8.0, sr:112.0,h:0,f:0} },
+        bowling:{ tests:{m:40, w:163,avg:19.4,econ:2.8,best:'6/27',fw:8}, odis:{m:83, w:149,avg:24.3,econ:4.6,best:'6/19',fw:2}, t20is:{m:74, w:89, avg:20.2,econ:6.4,best:'3/10',fw:0} } },
+      { id:'ind5', name:'Mohammed Shami',     country:'India',       flag:'🇮🇳', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:67, i:82, r:783, hs:'56',  avg:13.0,sr:54.3, h:0,f:3}, odis:{m:93, i:44, r:291, hs:'25',  avg:10.0,sr:82.7, h:0,f:0}, t20is:{m:23, i:6,  r:19,  hs:'12',  avg:6.3, sr:105.6,h:0,f:0} },
+        bowling:{ tests:{m:67, w:229,avg:27.1,econ:3.0,best:'7/74',fw:7}, odis:{m:93, w:195,avg:24.2,econ:5.4,best:'5/69',fw:4}, t20is:{m:23, w:24, avg:27.7,econ:8.0,best:'3/15',fw:0} } },
+      { id:'ind6', name:'Ravindra Jadeja',    country:'India',       flag:'🇮🇳', role:'All-rounder',     bat:'Left-hand bat',   bowl:'Left-arm orthodox',
+        batting:{ tests:{m:79, i:116,r:2942,hs:'175*',avg:35.1,sr:61.5, h:3,f:18}, odis:{m:196,i:131,r:2756,hs:'87',  avg:30.2,sr:85.5, h:0,f:14}, t20is:{m:74, i:36, r:469, hs:'46*', avg:22.3,sr:117.3,h:0,f:0} },
+        bowling:{ tests:{m:79, w:289,avg:24.0,econ:2.5,best:'7/42',fw:13},odis:{m:196,w:220,avg:34.2,econ:4.9,best:'5/36',fw:2}, t20is:{m:74, w:54, avg:29.4,econ:7.0,best:'3/15',fw:0} } },
+      { id:'ind7', name:'KL Rahul',           country:'India',       flag:'🇮🇳', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:50, i:88, r:2990,hs:'199', avg:36.7,sr:52.5, h:7,f:13}, odis:{m:67, i:64, r:2189,hs:'112', avg:47.6,sr:85.7, h:5,f:19}, t20is:{m:72, i:65, r:2265,hs:'110*',avg:36.5,sr:139.7,h:2,f:18}},
+        bowling:{ tests:{m:50, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:67, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:72, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'ind8', name:'Hardik Pandya',      country:'India',       flag:'🇮🇳', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:11, i:18, r:532, hs:'108', avg:31.3,sr:72.0, h:1,f:1},  odis:{m:117,i:88, r:1761,hs:'92',  avg:30.5,sr:116.3,h:0,f:8}, t20is:{m:112,i:74, r:1509,hs:'76',  avg:29.6,sr:147.3,h:0,f:6} },
+        bowling:{ tests:{m:11, w:17, avg:31.8,econ:3.5,best:'5/28',fw:1}, odis:{m:117,w:120,avg:33.6,econ:5.5,best:'4/24',fw:0}, t20is:{m:112,w:85, avg:28.8,econ:8.6,best:'4/16',fw:0} } }
+    ],
+    'New Zealand': [
+      { id:'nz1',  name:'Kane Williamson',    country:'New Zealand', flag:'🇳🇿', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:97, i:173,r:7718,hs:'251', avg:54.0,sr:50.1, h:26,f:33},odis:{m:161,i:158,r:6926,hs:'148', avg:47.0,sr:80.0, h:13,f:45},t20is:{m:83, i:78, r:2273,hs:'95',  avg:33.4,sr:123.9,h:0,f:16}},
+        bowling:{ tests:{m:97, w:47, avg:49.2,econ:3.2,best:'4/44',fw:0}, odis:{m:161,w:37, avg:52.8,econ:5.0,best:'4/22',fw:0}, t20is:{m:83, w:14, avg:52.3,econ:7.3,best:'2/8', fw:0} } },
+      { id:'nz2',  name:'Devon Conway',       country:'New Zealand', flag:'🇳🇿', role:'Batsman',         bat:'Left-hand bat',   bowl:'–',
+        batting:{ tests:{m:22, i:39, r:1750,hs:'200*',avg:49.9,sr:58.0, h:5,f:9},  odis:{m:41, i:40, r:1433,hs:'87',  avg:40.9,sr:82.2, h:0,f:14}, t20is:{m:45, i:44, r:1641,hs:'99',  avg:45.6,sr:132.8,h:0,f:15}},
+        bowling:{ tests:{m:22, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:41, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:45, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'nz3',  name:'Trent Boult',        country:'New Zealand', flag:'🇳🇿', role:'Bowler',          bat:'Right-hand bat',  bowl:'Left-arm fast-medium',
+        batting:{ tests:{m:82, i:97, r:724, hs:'42',  avg:9.8, sr:49.3, h:0,f:0},  odis:{m:104,i:42, r:268, hs:'34',  avg:9.9, sr:71.1, h:0,f:0}, t20is:{m:62, i:11, r:53,  hs:'12',  avg:7.6, sr:96.4, h:0,f:0} },
+        bowling:{ tests:{m:82, w:317,avg:27.7,econ:3.2,best:'6/30',fw:13},odis:{m:104,w:189,avg:25.0,econ:5.1,best:'7/34',fw:4}, t20is:{m:62, w:83, avg:17.8,econ:7.0,best:'3/7', fw:0} } },
+      { id:'nz4',  name:'Tim Southee',        country:'New Zealand', flag:'🇳🇿', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:102,i:129,r:1657,hs:'77*', avg:16.2,sr:72.0, h:0,f:7},  odis:{m:152,i:73, r:487, hs:'44',  avg:9.8, sr:85.2, h:0,f:0}, t20is:{m:107,i:32, r:234, hs:'38',  avg:11.1,sr:121.2,h:0,f:0} },
+        bowling:{ tests:{m:102,w:383,avg:29.0,econ:3.1,best:'7/64',fw:12},odis:{m:152,w:195,avg:35.0,econ:5.3,best:'7/33',fw:2}, t20is:{m:107,w:131,avg:22.0,econ:7.9,best:'3/3', fw:0} } },
+      { id:'nz5',  name:'Daryl Mitchell',     country:'New Zealand', flag:'🇳🇿', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:37, i:65, r:2602,hs:'190', avg:44.9,sr:63.3, h:7,f:12}, odis:{m:56, i:52, r:1669,hs:'134*',avg:38.8,sr:91.7, h:3,f:9}, t20is:{m:46, i:43, r:1082,hs:'76',  avg:30.9,sr:134.9,h:0,f:7} },
+        bowling:{ tests:{m:37, w:21, avg:39.2,econ:3.1,best:'4/23',fw:0}, odis:{m:56, w:24, avg:41.8,econ:5.5,best:'3/35',fw:0}, t20is:{m:46, w:20, avg:32.4,econ:8.0,best:'3/21',fw:0} } }
+    ],
+    'Pakistan': [
+      { id:'pak1', name:'Babar Azam',         country:'Pakistan',    flag:'🇵🇰', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:55, i:97, r:3909,hs:'196', avg:45.5,sr:54.0, h:10,f:20},odis:{m:114,i:110,r:5262,hs:'158', avg:57.0,sr:88.4, h:20,f:31},t20is:{m:121,i:119,r:4020,hs:'122', avg:37.9,sr:130.0,h:3,f:32}},
+        bowling:{ tests:{m:55, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:114,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:121,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'pak2', name:'Mohammad Rizwan',    country:'Pakistan',    flag:'🇵🇰', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:41, i:72, r:3064,hs:'171*',avg:47.9,sr:52.8, h:8,f:16}, odis:{m:80, i:75, r:2740,hs:'131*',avg:46.4,sr:84.8, h:6,f:18}, t20is:{m:102,i:99, r:3477,hs:'104*',avg:46.0,sr:128.7,h:2,f:28}},
+        bowling:{ tests:{m:41, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:80, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:102,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'pak3', name:'Shaheen Afridi',     country:'Pakistan',    flag:'🇵🇰', role:'Bowler',          bat:'Left-hand bat',   bowl:'Left-arm fast',
+        batting:{ tests:{m:32, i:42, r:526, hs:'73*', avg:16.4,sr:56.5, h:0,f:3},  odis:{m:60, i:28, r:166, hs:'34*', avg:9.8, sr:77.6, h:0,f:0}, t20is:{m:67, i:17, r:115, hs:'30',  avg:10.5,sr:111.7,h:0,f:0} },
+        bowling:{ tests:{m:32, w:121,avg:28.4,econ:3.2,best:'8/56',fw:5}, odis:{m:60, w:111,avg:24.2,econ:4.8,best:'6/35',fw:2}, t20is:{m:67, w:96, avg:17.6,econ:7.2,best:'4/22',fw:0} } },
+      { id:'pak4', name:'Naseem Shah',        country:'Pakistan',    flag:'🇵🇰', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:25, i:36, r:463, hs:'57*', avg:17.2,sr:59.0, h:0,f:2},  odis:{m:38, i:18, r:173, hs:'31',  avg:12.4,sr:93.5, h:0,f:0}, t20is:{m:39, i:9,  r:68,  hs:'29*', avg:12.4,sr:124.7,h:0,f:0} },
+        bowling:{ tests:{m:25, w:92, avg:26.4,econ:3.0,best:'6/63',fw:3}, odis:{m:38, w:63, avg:22.9,econ:5.3,best:'4/9', fw:0}, t20is:{m:39, w:56, avg:20.2,econ:7.9,best:'4/18',fw:0} } },
+      { id:'pak5', name:'Imam-ul-Haq',        country:'Pakistan',    flag:'🇵🇰', role:'Batsman',         bat:'Left-hand bat',   bowl:'–',
+        batting:{ tests:{m:27, i:50, r:1832,hs:'157', avg:38.2,sr:47.0, h:5,f:10}, odis:{m:80, i:79, r:3456,hs:'128*',avg:46.7,sr:78.9, h:10,f:23},t20is:{m:10, i:10, r:241, hs:'62',  avg:26.8,sr:111.6,h:0,f:2} },
+        bowling:{ tests:{m:27, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:80, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:10, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'pak6', name:'Haris Rauf',         country:'Pakistan',    flag:'🇵🇰', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:8,  i:11, r:90,  hs:'31',  avg:11.3,sr:61.2, h:0,f:0},  odis:{m:38, i:14, r:70,  hs:'22',  avg:7.0, sr:93.3, h:0,f:0}, t20is:{m:64, i:13, r:80,  hs:'15',  avg:8.9, sr:100.0,h:0,f:0} },
+        bowling:{ tests:{m:8,  w:20, avg:36.3,econ:3.5,best:'4/74',fw:0}, odis:{m:38, w:69, avg:22.6,econ:5.2,best:'4/22',fw:0}, t20is:{m:64, w:102,avg:20.7,econ:8.0,best:'4/7', fw:0} } }
+    ],
+    'South Africa': [
+      { id:'sa1',  name:'Kagiso Rabada',      country:'South Africa',flag:'🇿🇦', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:62, i:82, r:859, hs:'71',  avg:14.0,sr:62.0, h:0,f:2},  odis:{m:94, i:49, r:399, hs:'40',  avg:12.5,sr:91.3, h:0,f:0}, t20is:{m:74, i:24, r:170, hs:'31',  avg:11.3,sr:122.3,h:0,f:0} },
+        bowling:{ tests:{m:62, w:274,avg:22.4,econ:3.2,best:'7/112',fw:10},odis:{m:94, w:178,avg:25.7,econ:5.1,best:'6/16',fw:5}, t20is:{m:74, w:94, avg:22.5,econ:7.9,best:'4/12',fw:0} } },
+      { id:'sa2',  name:'Quinton de Kock',    country:'South Africa',flag:'🇿🇦', role:'Wicket-keeper',   bat:'Left-hand bat',   bowl:'–',
+        batting:{ tests:{m:54, i:94, r:3365,hs:'141*',avg:38.2,sr:59.0, h:6,f:19}, odis:{m:163,i:158,r:6383,hs:'178', avg:43.9,sr:95.9, h:17,f:35},t20is:{m:79, i:79, r:2566,hs:'141*',avg:36.7,sr:143.1,h:2,f:14}},
+        bowling:{ tests:{m:54, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:163,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:79, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'sa3',  name:'David Miller',       country:'South Africa',flag:'🇿🇦', role:'Batsman',         bat:'Left-hand bat',   bowl:'–',
+        batting:{ tests:{m:3,  i:5,  r:146, hs:'57',  avg:29.2,sr:50.3, h:0,f:1},  odis:{m:146,i:122,r:3695,hs:'116*',avg:40.6,sr:104.0,h:4,f:19},t20is:{m:148,i:108,r:2607,hs:'106*',avg:36.7,sr:155.2,h:1,f:14}},
+        bowling:{ tests:{m:3,  w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:146,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:148,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'sa4',  name:'Anrich Nortje',      country:'South Africa',flag:'🇿🇦', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:24, i:28, r:244, hs:'40',  avg:10.2,sr:65.8, h:0,f:0},  odis:{m:34, i:14, r:79,  hs:'21',  avg:9.9, sr:74.5, h:0,f:0}, t20is:{m:38, i:9,  r:42,  hs:'12',  avg:7.0, sr:100.0,h:0,f:0} },
+        bowling:{ tests:{m:24, w:93, avg:25.6,econ:3.3,best:'6/56',fw:3}, odis:{m:34, w:54, avg:24.7,econ:5.2,best:'4/7', fw:0}, t20is:{m:38, w:51, avg:20.9,econ:7.9,best:'3/7', fw:0} } },
+      { id:'sa5',  name:'Temba Bavuma',       country:'South Africa',flag:'🇿🇦', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:52, i:90, r:2967,hs:'150*',avg:36.1,sr:45.3, h:5,f:17}, odis:{m:97, i:90, r:2827,hs:'110*',avg:37.5,sr:76.0, h:4,f:19}, t20is:{m:48, i:40, r:877, hs:'72',  avg:26.6,sr:119.6,h:0,f:5} },
+        bowling:{ tests:{m:52, w:3,  avg:66.0,econ:3.2,best:'2/58',fw:0}, odis:{m:97, w:3,  avg:77.7,econ:5.9,best:'2/26',fw:0}, t20is:{m:48, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } }
+    ],
+    'Sri Lanka': [
+      { id:'sl1',  name:'Kusal Mendis',       country:'Sri Lanka',   flag:'🇱🇰', role:'Wicket-keeper',   bat:'Right-hand bat',  bowl:'–',
+        batting:{ tests:{m:56, i:96, r:2929,hs:'196', avg:34.0,sr:57.3, h:5,f:16}, odis:{m:110,i:107,r:3612,hs:'139*',avg:38.0,sr:88.4, h:8,f:21}, t20is:{m:78, i:72, r:2158,hs:'91',  avg:35.5,sr:146.4,h:0,f:15}},
+        bowling:{ tests:{m:56, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:110,w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:78, w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'sl2',  name:'Pathum Nissanka',    country:'Sri Lanka',   flag:'🇱🇰', role:'Batsman',         bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:35, i:65, r:2480,hs:'200', avg:40.3,sr:53.0, h:7,f:11}, odis:{m:69, i:68, r:2422,hs:'137', avg:37.3,sr:84.4, h:5,f:15}, t20is:{m:41, i:40, r:927, hs:'88',  avg:25.8,sr:128.5,h:0,f:6} },
+        bowling:{ tests:{m:35, w:3,  avg:68.7,econ:3.0,best:'2/59',fw:0}, odis:{m:69, w:8,  avg:61.6,econ:4.7,best:'3/43',fw:0}, t20is:{m:41, w:2,  avg:49.5,econ:7.5,best:'2/22',fw:0} } },
+      { id:'sl3',  name:'Wanindu Hasaranga',  country:'Sri Lanka',   flag:'🇱🇰', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm leg-break',
+        batting:{ tests:{m:17, i:28, r:639, hs:'118', avg:26.6,sr:65.3, h:1,f:2},  odis:{m:73, i:58, r:877, hs:'71*', avg:23.7,sr:106.4,h:0,f:4}, t20is:{m:89, i:60, r:711, hs:'71*', avg:22.2,sr:131.6,h:0,f:2} },
+        bowling:{ tests:{m:17, w:63, avg:25.5,econ:3.1,best:'6/78',fw:3}, odis:{m:73, w:97, avg:26.8,econ:5.1,best:'5/30',fw:2}, t20is:{m:89, w:131,avg:17.7,econ:6.6,best:'4/9', fw:0} } },
+      { id:'sl4',  name:'Angelo Mathews',     country:'Sri Lanka',   flag:'🇱🇰', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm medium',
+        batting:{ tests:{m:114,i:194,r:7644,hs:'200', avg:43.9,sr:49.8, h:13,f:42},odis:{m:251,i:234,r:6912,hs:'139*',avg:41.9,sr:76.4, h:9,f:49}, t20is:{m:57, i:47, r:1016,hs:'68',  avg:31.8,sr:113.7,h:0,f:7} },
+        bowling:{ tests:{m:114,w:136,avg:43.8,econ:2.9,best:'6/59',fw:3}, odis:{m:251,w:133,avg:43.5,econ:5.0,best:'4/28',fw:0}, t20is:{m:57, w:30, avg:33.1,econ:7.3,best:'4/29',fw:0} } }
+    ],
+    'West Indies': [
+      { id:'wi1',  name:'Nicholas Pooran',    country:'West Indies', flag:'🏳️', role:'Wicket-keeper',   bat:'Left-hand bat',   bowl:'–',
+        batting:{ tests:{m:12, i:22, r:627, hs:'117', avg:29.9,sr:68.8, h:1,f:3},  odis:{m:85, i:76, r:2312,hs:'118*',avg:36.7,sr:101.6,h:5,f:12}, t20is:{m:109,i:98, r:2850,hs:'98',  avg:33.5,sr:155.6,h:0,f:19}},
+        bowling:{ tests:{m:12, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, odis:{m:85, w:0,  avg:0,   econ:0,  best:'–',   fw:0}, t20is:{m:109,w:0,  avg:0,   econ:0,  best:'–',  fw:0} } },
+      { id:'wi2',  name:'Jason Holder',       country:'West Indies', flag:'🏳️', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm fast-medium',
+        batting:{ tests:{m:61, i:95, r:2657,hs:'202*',avg:33.9,sr:48.6, h:3,f:13}, odis:{m:128,i:92, r:1688,hs:'99',  avg:26.4,sr:79.8, h:0,f:9}, t20is:{m:68, i:42, r:617, hs:'45*', avg:25.7,sr:118.5,h:0,f:0} },
+        bowling:{ tests:{m:61, w:175,avg:29.4,econ:2.9,best:'6/42',fw:6}, odis:{m:128,w:151,avg:31.1,econ:5.1,best:'6/32',fw:2}, t20is:{m:68, w:76, avg:25.3,econ:8.0,best:'4/18',fw:0} } },
+      { id:'wi3',  name:'Andre Russell',      country:'West Indies', flag:'🏳️', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:3,  i:5,  r:127, hs:'81',  avg:25.4,sr:75.1, h:0,f:1},  odis:{m:69, i:57, r:1034,hs:'92*', avg:27.2,sr:136.0,h:0,f:5}, t20is:{m:84, i:62, r:1558,hs:'121*',avg:36.2,sr:176.7,h:1,f:8} },
+        bowling:{ tests:{m:3,  w:7,  avg:25.6,econ:3.5,best:'5/53',fw:1}, odis:{m:69, w:70, avg:30.5,econ:6.3,best:'4/33',fw:0}, t20is:{m:84, w:95, avg:20.7,econ:8.8,best:'5/15',fw:1} } },
+      { id:'wi4',  name:'Alzarri Joseph',     country:'West Indies', flag:'🏳️', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:21, i:32, r:316, hs:'45',  avg:13.2,sr:55.2, h:0,f:0},  odis:{m:54, i:18, r:103, hs:'21',  avg:8.6, sr:80.5, h:0,f:0}, t20is:{m:50, i:10, r:52,  hs:'16',  avg:8.7, sr:118.2,h:0,f:0} },
+        bowling:{ tests:{m:21, w:75, avg:27.5,econ:3.0,best:'6/72',fw:3}, odis:{m:54, w:78, avg:26.6,econ:5.3,best:'7/68',fw:1}, t20is:{m:50, w:67, avg:19.3,econ:7.8,best:'3/12',fw:0} } }
+    ],
+    'Zimbabwe': [
+      { id:'zim1', name:'Sikandar Raza',      country:'Zimbabwe',    flag:'🇿🇼', role:'All-rounder',     bat:'Right-hand bat',  bowl:'Right-arm off-break',
+        batting:{ tests:{m:16, i:29, r:871, hs:'113', avg:32.3,sr:51.4, h:1,f:6},  odis:{m:93, i:89, r:2641,hs:'113*',avg:32.6,sr:83.3, h:3,f:20}, t20is:{m:86, i:77, r:1839,hs:'82',  avg:29.7,sr:132.1,h:0,f:10}},
+        bowling:{ tests:{m:16, w:30, avg:35.5,econ:3.0,best:'5/62',fw:1}, odis:{m:93, w:67, avg:38.4,econ:4.6,best:'3/21',fw:0}, t20is:{m:86, w:90, avg:21.8,econ:7.0,best:'4/10',fw:0} } },
+      { id:'zim2', name:'Sean Williams',      country:'Zimbabwe',    flag:'🇿🇼', role:'All-rounder',     bat:'Left-hand bat',   bowl:'Right-arm off-break',
+        batting:{ tests:{m:32, i:56, r:1877,hs:'127', avg:36.1,sr:45.2, h:4,f:11}, odis:{m:127,i:117,r:3136,hs:'119', avg:29.6,sr:74.8, h:3,f:18}, t20is:{m:52, i:44, r:883, hs:'80',  avg:25.2,sr:116.3,h:0,f:4} },
+        bowling:{ tests:{m:32, w:62, avg:36.0,econ:2.8,best:'5/49',fw:2}, odis:{m:127,w:62, avg:51.0,econ:4.5,best:'4/29',fw:0}, t20is:{m:52, w:30, avg:35.4,econ:7.8,best:'3/14',fw:0} } },
+      { id:'zim3', name:'Blessing Muzarabani',country:'Zimbabwe',    flag:'🇿🇼', role:'Bowler',          bat:'Right-hand bat',  bowl:'Right-arm fast',
+        batting:{ tests:{m:12, i:18, r:156, hs:'37',  avg:10.4,sr:57.6, h:0,f:0},  odis:{m:49, i:21, r:123, hs:'28',  avg:8.8, sr:78.3, h:0,f:0}, t20is:{m:32, i:7,  r:34,  hs:'15',  avg:6.8, sr:87.2, h:0,f:0} },
+        bowling:{ tests:{m:12, w:43, avg:28.4,econ:3.2,best:'5/64',fw:1}, odis:{m:49, w:76, avg:25.3,econ:5.2,best:'5/27',fw:2}, t20is:{m:32, w:39, avg:22.7,econ:8.5,best:'4/22',fw:0} } }
+    ]
+  };
 
   document.addEventListener('DOMContentLoaded', init);
 </script>
