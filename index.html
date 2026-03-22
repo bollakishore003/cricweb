@@ -180,6 +180,20 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-section-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      margin-top: 6px;
+    }
+
+    .country-filter-wrap {
       margin-bottom: 24px;
     }
 
@@ -422,14 +436,21 @@
     <span class="count-badge" id="match-count">0 matches</span>
   </div>
 
-  <!-- Filter tabs -->
-  <div class="filter-tabs">
+  <!-- Filter tabs — type / status -->
+  <div class="filter-section-label">Filter by Type</div>
+  <div class="filter-tabs" id="type-filter-tabs">
     <button class="tab-btn active" onclick="setFilter('all',this)">All</button>
     <button class="tab-btn" onclick="setFilter('live',this)">🔴 Live</button>
     <button class="tab-btn" onclick="setFilter('t20',this)">T20</button>
     <button class="tab-btn" onclick="setFilter('odi',this)">ODI</button>
     <button class="tab-btn" onclick="setFilter('test',this)">Test</button>
     <button class="tab-btn" onclick="setFilter('finished',this)">Finished</button>
+  </div>
+
+  <!-- Country / location filter (populated dynamically) -->
+  <div class="country-filter-wrap" id="country-filter-wrap" style="display:none;">
+    <div class="filter-section-label">Filter by Location</div>
+    <div class="filter-tabs" id="country-filter-tabs"></div>
   </div>
 
   <!-- Matches grid -->
@@ -465,7 +486,8 @@
   const REFRESH_MS = 60000; // 60 s
 
   let allMatches    = [];
-  let currentFilter = 'all';
+  let currentFilter  = 'all';
+  let currentCountry = 'all'; // 'all' or a location string extracted from venue
 
   /* ── Demo data (local development fallback) ── */
   const DEMO_MATCHES = [
@@ -539,6 +561,7 @@
     if (IS_DEMO) {
       document.getElementById('demo-notice').style.display = 'flex';
       allMatches = DEMO_MATCHES;
+      buildCountryFilters(allMatches);
       renderMatches();
       document.getElementById('last-updated-label').textContent = 'Demo mode';
     } else {
@@ -565,6 +588,7 @@
       }
 
       allMatches = data.data || [];
+      buildCountryFilters(allMatches);
       renderMatches();
       document.getElementById('last-updated-label').textContent = `Updated ${timeNow()}`;
 
@@ -579,16 +603,73 @@
   /* ── Filter ── */
   function setFilter(filter, el) {
     currentFilter = filter;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    // Only reset active state within the type filter row
+    document.querySelectorAll('#type-filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
     renderMatches();
   }
 
+  function setCountry(idx) {
+    // idx is an index into the countryFilterList array (avoids inline escaping issues)
+    currentCountry = (idx === -1) ? 'all' : countryFilterList[idx];
+    buildCountryFilters(allMatches); // re-render buttons with new active state
+    renderMatches();
+  }
+
+  // Holds the sorted list of unique locations for the current match set
+  let countryFilterList = [];
+
+  function getLocationFromVenue(venue) {
+    if (!venue) return null;
+    const parts = venue.split(',');
+    return parts[parts.length - 1].trim();
+  }
+
+  function buildCountryFilters(matches) {
+    const locationSet = new Set();
+    matches.forEach(m => {
+      const loc = getLocationFromVenue(m.venue);
+      if (loc) locationSet.add(loc);
+    });
+
+    const wrap = document.getElementById('country-filter-wrap');
+    if (locationSet.size === 0) {
+      wrap.style.display = 'none';
+      return;
+    }
+
+    // Ensure currentCountry is still valid (data may have changed)
+    countryFilterList = [...locationSet].sort();
+    if (currentCountry !== 'all' && !countryFilterList.includes(currentCountry)) {
+      currentCountry = 'all';
+    }
+
+    wrap.style.display = 'block';
+
+    const allActive = currentCountry === 'all' ? 'active' : '';
+    const buttons = countryFilterList.map((loc, i) => {
+      const active = loc === currentCountry ? 'active' : '';
+      return `<button class="tab-btn ${active}" onclick="setCountry(${i})">📍 ${escHtml(loc)}</button>`;
+    }).join('');
+
+    document.getElementById('country-filter-tabs').innerHTML =
+      `<button class="tab-btn ${allActive}" onclick="setCountry(-1)">🌍 All Locations</button>${buttons}`;
+  }
+
   function applyFilter(matches) {
-    if (currentFilter === 'all')      return matches;
-    if (currentFilter === 'live')     return matches.filter(m => isLive(m));
-    if (currentFilter === 'finished') return matches.filter(m => m.matchEnded);
-    return matches.filter(m => (m.matchType || '').toLowerCase() === currentFilter);
+    let filtered = matches;
+
+    // Type / status filter
+    if (currentFilter === 'live')          filtered = filtered.filter(m => isLive(m));
+    else if (currentFilter === 'finished') filtered = filtered.filter(m => m.matchEnded);
+    else if (currentFilter !== 'all')      filtered = filtered.filter(m => (m.matchType || '').toLowerCase() === currentFilter);
+
+    // Country / location filter
+    if (currentCountry !== 'all') {
+      filtered = filtered.filter(m => getLocationFromVenue(m.venue) === currentCountry);
+    }
+
+    return filtered;
   }
 
   function isLive(m) { return m.matchStarted && !m.matchEnded; }
