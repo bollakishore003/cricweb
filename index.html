@@ -1258,24 +1258,45 @@
       document.getElementById('modal-title').textContent    = match.name;
       document.getElementById('modal-subtitle').textContent = match.venue || '';
       buildModalContent(match);
-    } else {
-      // Quick title from allMatches while loading
-      const quick = allMatches.find(m => m.id === matchId);
-      if (quick) {
-        document.getElementById('modal-title').textContent    = quick.name || 'Match Detail';
-        document.getElementById('modal-subtitle').textContent = quick.venue || '';
-      }
-      try {
-        const url  = `${API_BASE}/match_scorecard?apikey=${encodeURIComponent(INJECTED_KEY)}&id=${matchId}`;
-        const res  = await fetch(url);
-        const data = await res.json();
-        if (data.status !== 'success') throw new Error(data.reason || 'API error');
-        document.getElementById('modal-title').textContent    = data.data.name || 'Match Detail';
+      return;
+    }
+
+    // Set title immediately from cached match list data
+    const quick = allMatches.find(m => m.id === matchId);
+    if (quick) {
+      document.getElementById('modal-title').textContent    = quick.name  || 'Match Detail';
+      document.getElementById('modal-subtitle').textContent = quick.venue || '';
+    }
+
+    // 1️⃣ Try full scorecard endpoint first
+    try {
+      const url  = `${API_BASE}/match_scorecard?apikey=${encodeURIComponent(INJECTED_KEY)}&id=${matchId}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.status === 'success') {
+        document.getElementById('modal-title').textContent    = data.data.name  || 'Match Detail';
         document.getElementById('modal-subtitle').textContent = data.data.venue || '';
         buildModalContent(data.data);
-      } catch (err) {
-        showModalError(err.message);
+        return;
       }
+      // Scorecard not ready — fall through to match_info
+    } catch (_) { /* network error — fall through */ }
+
+    // 2️⃣ Fallback: match_info (basic scores, no player breakdown)
+    try {
+      const url  = `${API_BASE}/match_info?apikey=${encodeURIComponent(INJECTED_KEY)}&id=${matchId}`;
+      const res  = await fetch(url);
+      const data = await res.json();
+      if (data.status === 'success') {
+        document.getElementById('modal-title').textContent    = data.data.name  || 'Match Detail';
+        document.getElementById('modal-subtitle').textContent = data.data.venue || '';
+        // Mark that we only have basic info — no innings breakdown
+        buildModalContent({ ...data.data, scorecard: [], _noScorecard: true });
+      } else {
+        showModalError(data.reason || 'Match data not available.');
+      }
+    } catch (err) {
+      showModalError(err.message);
     }
   }
 
@@ -1316,8 +1337,8 @@
     const sc = match.scorecard || [];
 
     if (!sc.length) {
-      document.getElementById('modal-body').innerHTML =
-        '<div class="modal-error"><div class="state-icon">🏏</div><p>Scorecard not yet available — match may not have started.</p></div>';
+      // Show a nice basic score summary instead of a plain error
+      document.getElementById('modal-body').innerHTML = buildBasicScoreSummary(match);
       return;
     }
 
@@ -1426,6 +1447,65 @@
           </table>
         </div>
       </div>`;
+  }
+
+  /* Basic score summary shown when detailed scorecard is unavailable */
+  function buildBasicScoreSummary(match) {
+    const scores  = match.score  || [];
+    const teams   = match.teams  || [];
+    const started = match.matchStarted;
+    const ended   = match.matchEnded;
+
+    if (!started) {
+      // Upcoming match — show fixture card
+      let dtStr = '';
+      if (match.dateTimeGMT) {
+        try {
+          const d = new Date(match.dateTimeGMT);
+          dtStr = d.toLocaleString(undefined, { dateStyle:'medium', timeStyle:'short', timeZone:'UTC' }) + ' UTC';
+        } catch(_) {}
+      }
+      return `<div class="scorecard-content" style="text-align:center;padding:48px 20px;">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🗓️</div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
+          ${escHtml(teams[0] || '–')} <span style="color:var(--text-muted);font-weight:400">vs</span> ${escHtml(teams[1] || '–')}
+        </div>
+        ${dtStr ? `<div style="color:var(--text-muted);font-size:0.85rem;margin-bottom:8px;">🕐 ${escHtml(dtStr)}</div>` : ''}
+        <div style="color:var(--text-muted);font-size:0.82rem;margin-top:16px;">Scorecard will be available once the match begins.</div>
+      </div>`;
+    }
+
+    // Match in progress or finished — show score totals per innings
+    let inningsHtml = '';
+    if (scores.length) {
+      inningsHtml = scores.map(s => {
+        let scoreStr = '';
+        if (s.r !== undefined) scoreStr += s.r;
+        if (s.w !== undefined) scoreStr += `/${s.w}`;
+        if (s.o !== undefined) scoreStr += ` <span style="color:var(--text-muted);font-size:0.82rem;font-weight:400">(${s.o} ov)</span>`;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;
+                            padding:12px 0;border-bottom:1px solid var(--card-border);">
+          <span style="font-weight:600;color:var(--text-primary)">${escHtml(s.inning || '–')}</span>
+          <span style="font-size:1.2rem;font-weight:700;color:var(--accent-lime)">${scoreStr || '–'}</span>
+        </div>`;
+      }).join('');
+    } else {
+      inningsHtml = `<div style="color:var(--text-muted);text-align:center;padding:24px 0;">No score data available yet.</div>`;
+    }
+
+    const notice = match._noScorecard
+      ? `<div style="margin-top:20px;padding:12px 16px;background:rgba(245,197,24,0.08);
+                     border:1px solid rgba(245,197,24,0.2);border-radius:8px;
+                     font-size:0.78rem;color:#ffe082;text-align:center;">
+           📋 Detailed player scorecard not yet available for this match. Check back shortly.
+         </div>` : '';
+
+    return `<div class="scorecard-content">
+      <div class="sc-section-title">Match Scores</div>
+      ${inningsHtml}
+      ${match.status ? `<div style="margin-top:16px;font-size:0.85rem;color:var(--accent-gold);font-weight:600;">${escHtml(match.status)}</div>` : ''}
+      ${notice}
+    </div>`;
   }
 
   function showModalError(msg) {
