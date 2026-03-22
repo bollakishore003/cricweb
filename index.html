@@ -458,7 +458,8 @@
    *  back to demo data (useful for local previewing).
    * ───────────────────────────────────────────── */
   const INJECTED_KEY = '__CRICKET_API_KEY__';
-  const IS_DEMO      = (INJECTED_KEY === '__CRICKET_API_KEY__');
+  // A real API key never starts and ends with __ so this stays correct after sed replacement
+  const IS_DEMO      = INJECTED_KEY.startsWith('__') && INJECTED_KEY.endsWith('__');
 
   const API_BASE   = 'https://api.cricapi.com/v1';
   const REFRESH_MS = 60000; // 60 s
